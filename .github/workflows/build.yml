@@ -14,7 +14,13 @@ jobs:
           echo "THEOS=$HOME/theos" >> $GITHUB_ENV
       - name: Build
         run: make
+      - name: Collect dylib
+        run: |
+          find .theos -name "Welcome.dylib"
+          mkdir -p out
+          cp "$(find .theos -name Welcome.dylib | head -n 1)" out/Welcome.dylib
       - uses: actions/upload-artifact@v4
         with:
           name: Welcome.dylib
-          path: .theos/obj/Welcome.dylib
+          path: out/Welcome.dylib
+          if-no-files-found: error
